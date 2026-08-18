@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="KPR Institute of Engineering and Technology (KPRIET) Official Student Admission Portal 2026. Online UG Engineering application form.">
+    <title>KPRIET Student Admission Portal 2026</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ================================================================= -->
+    <!-- HEADER SECTION: College Branding, Official Logo & Main Title      -->
+    <!-- ================================================================= -->
+    <header class="main-header" id="header">
+        <div class="header-container">
+            <div class="logo-wrapper">
+                <img src="assets/kpriet-logo.png" alt="KPR Institute of Engineering and Technology Logo" class="college-logo" id="main-logo">
+            </div>
+            <div class="header-titles">
+                <h1 class="college-title">KPR Institute of Engineering and Technology</h1>
+                <p class="institute-tagline">Autonomous Institution | Accredited by NAAC with 'A' Grade | Affiliated to Anna University</p>
+                <div class="portal-badge">Student Admission Portal 2026</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ================================================================= -->
+    <!-- NAVIGATION BAR                                                    -->
+    <!-- ================================================================= -->
+    <nav class="main-nav" id="navbar">
+        <div class="nav-container">
+            <ul class="nav-links">
+                <li><a href="#hero" class="nav-item">Home</a></li>
+                <li><a href="#media-section" class="nav-item">Orientation & Media</a></li>
+                <li><a href="#admission-form" class="nav-item active-link">Admission Form</a></li>
+                <li><a href="#contact-footer" class="nav-item">Contact Us</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- ================================================================= -->
+    <!-- HERO / INTRODUCTION SECTION                                       -->
+    <!-- ================================================================= -->
+    <section class="hero-section" id="hero">
+        <div class="hero-container">
+            <div class="hero-text">
+                <h2>Welcome to KPRIET Online Admissions 2026</h2>
+                <p class="hero-description">
+                    KPR Institute of Engineering and Technology (KPRIET) invites applications from prospective students for undergraduate B.E. / B.Tech degree programs for the academic year 2026–2027. Fill out the digitized admission form below with accurate personal, academic, and document credentials.
+                </p>
+                <div class="hero-highlights">
+                    <span class="highlight-chip">✓ NAAC 'A' Grade</span>
+                    <span class="highlight-chip">✓ NBA Accredited Programs</span>
+                    <span class="highlight-chip">✓ 100+ Industry Labs</span>
+                </div>
+            </div>
+            <div class="hero-image-card">
+                <img src="assets/college-banner.jpg" alt="KPRIET Main Campus Building" class="campus-banner-img" id="hero-banner">
+                <p class="image-caption">KPRIET Main Academic Block & Digital Learning Center</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================================================================= -->
+    <!-- REQUIREMENT 3 — MEDIA ELEMENTS (IMAGE, VIDEO, AUDIO)              -->
+    <!-- ================================================================= -->
+    <section class="media-section" id="media-section">
+        <div class="section-title-wrapper">
+            <h2>Campus Media & Admission Orientation Guide</h2>
+            <p>Explore our welcome video orientation and listen to essential audio guidance for filling your application form.</p>
+        </div>
+
+        <div class="media-grid">
+            <!-- Media Element 1: Image Demonstration Card -->
+            <div class="media-card" id="media-card-img">
+                <div class="media-card-header">
+                    <span class="media-icon">🖼️</span>
+                    <h3>Official Logo & Branding</h3>
+                </div>
+                <div class="media-content">
+                    <img src="assets/kpriet-logo.png" alt="KPRIET Emblem Preview" class="media-img-preview">
+                    <p class="media-desc">High-resolution emblem of KPR Institute of Engineering and Technology (KPRIET).</p>
+                </div>
+            </div>
+
+            <!-- Media Element 2: Video Demonstration Card -->
+            <div class="media-card" id="media-card-video">
+                <div class="media-card-header">
+                    <span class="media-icon">🎥</span>
+                    <h3>Admission Welcome Video</h3>
+                </div>
+                <div class="media-content">
+                    <video controls width="100%" poster="assets/college-banner.jpg" class="custom-video-player" id="welcome-video">
+                        <source src="assets/admission-welcome.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                    <p class="media-desc">Official video introduction to KPRIET admissions and campus environment.</p>
+                </div>
+            </div>
+
+            <!-- Media Element 3: Audio Demonstration Card -->
+            <div class="media-card" id="media-card-audio">
+                <div class="media-card-header">
+                    <span class="media-icon">🔊</span>
+                    <h3>Application Voice Guidance</h3>
+                </div>
+                <div class="media-content">
+                    <audio controls class="custom-audio-player" id="guidance-audio">
+                        <source src="assets/admission-guidance.wav" type="audio/wav">
+                        Your browser does not support the audio element.
+                    </audio>
+                    <p class="media-desc">Spoken instructions outlining mandatory documents and deadline reminders.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ================================================================= -->
+    <!-- REQUIREMENT 1 & 2 — STUDENT ADMISSION FORM                        -->
+    <!-- Demonstrating HTML5 Form Elements & Different Input Types         -->
+    <!-- ================================================================= -->
+    <section class="form-section">
+        <div class="form-header-card">
+            <h2>Undergraduate Student Admission Form 2026</h2>
+            <p>Please complete all fieldsets carefully. Mandatory fields are marked with an asterisk (<span class="required-asterisk">*</span>).</p>
+        </div>
+
+        <form action="#" method="POST" id="admission-form" class="admission-form" enctype="multipart/form-data" novalidate>
+
+            <!-- SECTION 1: Personal Information -->
+            <fieldset class="form-fieldset" id="personal-info">
+                <legend class="fieldset-legend">1. Student Personal Details</legend>
+
+                <div class="form-grid-2">
+                    <!-- Input Type: text -->
+                    <div class="form-group">
+                        <label for="full-name">Full Name (as per SSLC/HSC) <span class="required-asterisk">*</span></label>
+                        <input type="text" id="full-name" name="full_name" required minlength="3" maxlength="60" placeholder="e.g. Adithya Kumar" class="form-control">
+                        <span class="input-hint">Enter your full expanded name without initials.</span>
+                    </div>
+
+                    <!-- Input Type: date -->
+                    <div class="form-group">
+                        <label for="dob">Date of Birth <span class="required-asterisk">*</span></label>
+                        <input type="date" id="dob" name="dob" required min="2000-01-01" max="2010-12-31" class="form-control">
+                        <span class="input-hint">Eligible DOB range: 2000 to 2010.</span>
+                    </div>
+                </div>
+
+                <div class="form-grid-2">
+                    <!-- Input Type: radio -->
+                    <div class="form-group">
+                        <label>Gender <span class="required-asterisk">*</span></label>
+                        <div class="radio-group">
+                            <label class="radio-label">
+                                <input type="radio" name="gender" value="Male" required checked> Male
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="gender" value="Female" required> Female
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="gender" value="Other" required> Other
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Input Type: password -->
+                    <div class="form-group">
+                        <label for="portal-password">Create Portal Password <span class="required-asterisk">*</span></label>
+                        <input type="password" id="portal-password" name="password" required minlength="8" maxlength="20" placeholder="Minimum 8 characters" class="form-control">
+                        <span class="input-hint">Used for checking your application status later.</span>
+                    </div>
+                </div>
+            </fieldset>
+
+            <!-- SECTION 2: Contact Information -->
+            <fieldset class="form-fieldset" id="contact-info">
+                <legend class="fieldset-legend">2. Contact Details</legend>
+
+                <div class="form-grid-3">
+                    <!-- Input Type: email -->
+                    <div class="form-group">
+                        <label for="student-email">Email Address <span class="required-asterisk">*</span></label>
+                        <input type="email" id="student-email" name="email" required placeholder="adithya@example.com" class="form-control">
+                        <span class="input-hint">Official admission notifications will be sent here.</span>
+                    </div>
+
+                    <!-- Input Type: tel -->
+                    <div class="form-group">
+                        <label for="student-mobile">Mobile Number <span class="required-asterisk">*</span></label>
+                        <input type="tel" id="student-mobile" name="mobile" required pattern="[0-9]{10}" placeholder="10-digit mobile number" class="form-control">
+                        <span class="input-hint">Standard 10-digit Indian mobile number.</span>
+                    </div>
+
+                    <!-- Input Type: tel -->
+                    <div class="form-group">
+                        <label for="alt-mobile">Alternate Phone Number</label>
+                        <input type="tel" id="alt-mobile" name="alt_mobile" pattern="[0-9]{10}" placeholder="Alternate 10-digit number" class="form-control">
+                    </div>
+                </div>
+            </fieldset>
+
+            <!-- SECTION 3: Academic Information -->
+            <fieldset class="form-fieldset" id="academic-info">
+                <legend class="fieldset-legend">3. Academic Performance (12th / HSC Standard)</legend>
+
+                <div class="form-grid-3">
+                    <!-- Select Dropdown -->
+                    <div class="form-group">
+                        <label for="board-select">Qualifying Board <span class="required-asterisk">*</span></label>
+                        <select id="board-select" name="board" required class="form-control">
+                            <option value="" disabled selected>-- Select Board --</option>
+                            <option value="TN_State_Board">Tamil Nadu Higher Secondary Board (State Board)</option>
+                            <option value="CBSE">Central Board of Secondary Education (CBSE)</option>
+                            <option value="ICSE">Indian School Certificate (ICSE / ISC)</option>
+                            <option value="Other_State_Board">Other State Board</option>
+                        </select>
+                    </div>
+
+                    <!-- Input Type: text -->
+                    <div class="form-group">
+                        <label for="roll-number">HSC Register / Roll Number <span class="required-asterisk">*</span></label>
+                        <input type="text" id="roll-number" name="roll_number" required placeholder="e.g. 12345678" class="form-control">
+                    </div>
+
+                    <!-- Input Type: number -->
+                    <div class="form-group">
+                        <label for="hsc-percentage">Aggregate Percentage (%) <span class="required-asterisk">*</span></label>
+                        <input type="number" id="hsc-percentage" name="hsc_percentage" required min="35" max="100" step="0.01" placeholder="e.g. 94.50" class="form-control">
+                        <span class="input-hint">Minimum 35% required for eligibility.</span>
+                    </div>
+                </div>
+
+                <div class="form-grid-3">
+                    <!-- Subject Marks -->
+                    <div class="form-group">
+                        <label for="physics-marks">Physics Score (%) <span class="required-asterisk">*</span></label>
+                        <input type="number" id="physics-marks" name="physics_marks" required min="0" max="100" placeholder="0 to 100" class="form-control">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="chemistry-marks">Chemistry Score (%) <span class="required-asterisk">*</span></label>
+                        <input type="number" id="chemistry-marks" name="chemistry_marks" required min="0" max="100" placeholder="0 to 100" class="form-control">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="maths-marks">Mathematics Score (%) <span class="required-asterisk">*</span></label>
+                        <input type="number" id="maths-marks" name="maths_marks" required min="0" max="100" placeholder="0 to 100" class="form-control">
+                    </div>
+                </div>
+            </fieldset>
+
+            <!-- SECTION 4: Course & Department Selection -->
+            <fieldset class="form-fieldset" id="course-info">
+                <legend class="fieldset-legend">4. Course & Department Preference</legend>
+
+                <div class="form-grid-2">
+                    <!-- Select Dropdown -->
+                    <div class="form-group">
+                        <label for="department-select">Preferred B.E. / B.Tech Department <span class="required-asterisk">*</span></label>
+                        <select id="department-select" name="department" required class="form-control">
+                            <option value="" disabled selected>-- Select Department --</option>
+                            <option value="CSE">B.E. Computer Science and Engineering</option>
+                            <option value="ECE">B.E. Electronics and Communication Engineering</option>
+                            <option value="AIDS">B.Tech Artificial Intelligence and Data Science</option>
+                            <option value="EEE">B.E. Electrical and Electronics Engineering</option>
+                            <option value="MECH">B.E. Mechanical Engineering</option>
+                            <option value="CIVIL">B.E. Civil Engineering</option>
+                            <option value="CHEM">B.Tech Chemical Engineering</option>
+                        </select>
+                    </div>
+
+                    <!-- Input Type: radio -->
+                    <div class="form-group">
+                        <label>Admission Category / Quota <span class="required-asterisk">*</span></label>
+                        <div class="radio-group">
+                            <label class="radio-label">
+                                <input type="radio" name="quota" value="TNEA Counselling" required checked> Single Window (TNEA)
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="quota" value="Management Quota" required> Management Quota
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="quota" value="Sports Quota" required> Sports Quota
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+
+            <!-- SECTION 5: Parent / Guardian Information -->
+            <fieldset class="form-fieldset" id="parent-info">
+                <legend class="fieldset-legend">5. Parent / Guardian Information</legend>
+
+                <div class="form-grid-3">
+                    <div class="form-group">
+                        <label for="parent-name">Parent / Guardian Name <span class="required-asterisk">*</span></label>
+                        <input type="text" id="parent-name" name="parent_name" required placeholder="Full Name" class="form-control">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="parent-occupation">Occupation</label>
+                        <input type="text" id="parent-occupation" name="parent_occupation" placeholder="e.g. Business / Service / Agriculture" class="form-control">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="parent-mobile">Guardian Contact Mobile <span class="required-asterisk">*</span></label>
+                        <input type="tel" id="parent-mobile" name="parent_mobile" required pattern="[0-9]{10}" placeholder="10-digit number" class="form-control">
+                    </div>
+                </div>
+            </fieldset>
+
+            <!-- SECTION 6: Address Details -->
+            <fieldset class="form-fieldset" id="address-info">
+                <legend class="fieldset-legend">6. Address for Communication</legend>
+
+                <div class="form-group">
+                    <!-- Textarea -->
+                    <label for="street-address">Street Address <span class="required-asterisk">*</span></label>
+                    <textarea id="street-address" name="street_address" required rows="3" placeholder="Door No, Street Name, Village/Locality" class="form-control"></textarea>
+                </div>
+
+                <div class="form-grid-3">
+                    <div class="form-group">
+                        <label for="city">City / District <span class="required-asterisk">*</span></label>
+                        <input type="text" id="city" name="city" required placeholder="e.g. Coimbatore" class="form-control">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="state">State <span class="required-asterisk">*</span></label>
+                        <input type="text" id="state" name="state" required value="Tamil Nadu" class="form-control">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="pincode">Pincode <span class="required-asterisk">*</span></label>
+                        <input type="text" id="pincode" name="pincode" required pattern="[0-9]{6}" placeholder="6-digit pincode" class="form-control">
+                    </div>
+                </div>
+            </fieldset>
+
+            <!-- SECTION 7: Document Upload -->
+            <fieldset class="form-fieldset" id="document-info">
+                <legend class="fieldset-legend">7. Document Upload (Offline / Local Attachments)</legend>
+
+                <div class="form-grid-2">
+                    <!-- Input Type: file -->
+                    <div class="form-group">
+                        <label for="passport-photo">Passport Size Photograph <span class="required-asterisk">*</span></label>
+                        <input type="file" id="passport-photo" name="passport_photo" required accept="image/*" class="form-control-file">
+                        <span class="input-hint">Accepted formats: JPG, PNG (Max size: 2MB).</span>
+                        <div id="photo-preview-container" class="file-preview-box"></div>
+                    </div>
+
+                    <!-- Input Type: file -->
+                    <div class="form-group">
+                        <label for="marksheet-doc">12th Standard Marksheet Document <span class="required-asterisk">*</span></label>
+                        <input type="file" id="marksheet-doc" name="marksheet_doc" required accept=".pdf,image/*" class="form-control-file">
+                        <span class="input-hint">Accepted formats: PDF or Image scans.</span>
+                    </div>
+                </div>
+            </fieldset>
+
+            <!-- SECTION 8: Additional Details & Interests -->
+            <fieldset class="form-fieldset" id="interests-info">
+                <legend class="fieldset-legend">8. Co-Curricular Interests & Statement</legend>
+
+                <div class="form-group">
+                    <!-- Input Type: checkbox -->
+                    <label>Area of Interest / Club Participation</label>
+                    <div class="checkbox-grid">
+                        <label class="checkbox-label">
+                            <input type="radio" name="interest_primary" value="Competitive Coding" style="display:none">
+                            <input type="checkbox" name="interests" value="Coding & Hackathons"> Coding & Hackathons
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="interests" value="Robotics & IoT"> Robotics & IoT
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="interests" value="Sports & Athletics"> Sports & Athletics
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="interests" value="Fine Arts & Music"> Fine Arts & Music
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="interests" value="NSS / NCC Volunteer"> NSS / NCC Volunteer
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <!-- Textarea -->
+                    <label for="sop-statement">Statement of Purpose / Special Achievements</label>
+                    <textarea id="sop-statement" name="sop_statement" rows="3" placeholder="Briefly describe your career goals or notable achievements in school." class="form-control"></textarea>
+                </div>
+            </fieldset>
+
+            <!-- SECTION 9: Declaration & Submission Controls -->
+            <fieldset class="form-fieldset" id="declaration-info">
+                <legend class="fieldset-legend">9. Applicant Declaration & Final Submission</legend>
+
+                <div class="form-group">
+                    <!-- Input Type: checkbox -->
+                    <label class="checkbox-label declaration-label">
+                        <input type="checkbox" id="declaration-agree" name="declaration_agree" required>
+                        I hereby declare that all information provided in this admission form is accurate and true to the best of my knowledge. I agree to abide by the rules and regulations of KPR Institute of Engineering and Technology.
+                    </label>
+                </div>
+
+                <!-- Submission & Reset Buttons -->
+                <div class="form-actions">
+                    <button type="reset" id="reset-btn" class="btn btn-reset">Clear / Reset Form</button>
+                    <button type="submit" id="submit-btn" class="btn btn-primary">Submit Application</button>
+                </div>
+            </fieldset>
+
+        </form>
+    </section>
+
+    <!-- Submission Modal Dialog (Interactive JS Feedback) -->
+    <div id="success-modal" class="modal-overlay" style="display:none;">
+        <div class="modal-card">
+            <div class="modal-header">
+                <span class="modal-icon">🎉</span>
+                <h3>Application Submitted Successfully!</h3>
+            </div>
+            <div class="modal-body" id="modal-summary">
+                <p>Thank you for applying to KPR Institute of Engineering and Technology.</p>
+                <div class="application-receipt">
+                    <p><strong>Application No:</strong> <span id="receipt-app-no">KPRIET-2026-8942</span></p>
+                    <p><strong>Student Name:</strong> <span id="receipt-name">-</span></p>
+                    <p><strong>Department:</strong> <span id="receipt-dept">-</span></p>
+                    <p><strong>Status:</strong> <span class="badge-success">Under Review</span></p>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" id="close-modal-btn" class="btn btn-primary">Close Preview</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================================================================= -->
+    <!-- FOOTER SECTION                                                    -->
+    <!-- ================================================================= -->
+    <footer class="main-footer" id="contact-footer">
+        <div class="footer-container">
+            <div class="footer-col">
+                <h4>KPR Institute of Engineering and Technology</h4>
+                <p>Arasur, Avinashi Road, Coimbatore - 641407, Tamil Nadu, India.</p>
+                <p><strong>Email:</strong> admissions@kpriet.ac.in | <strong>Phone:</strong> +91 422 2635600</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Portal Links</h4>
+                <ul class="footer-links">
+                    <li><a href="#hero">Admission Portal Home</a></li>
+                    <li><a href="#media-section">Campus Video & Audio</a></li>
+                    <li><a href="#admission-form">Online Application</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Academic Year</h4>
+                <p>UG Engineering Admissions 2026–2027</p>
+                <p class="copyright-text">&copy; 2026 KPR Institute of Engineering and Technology. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

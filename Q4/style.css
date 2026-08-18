@@ -1,0 +1,548 @@
+/* ==========================================================================
+   ASSIGNMENT: WEB TECHNOLOGY - QUESTION 4
+   SCENARIO: AUTOMATED STUDENT GRADE CALCULATOR
+   AUTHOR: INDIVIDUAL COLLEGE SUBMISSION
+   FILE: style.css
+   ========================================================================== */
+
+/* Root Design System & Theme Variables */
+:root {
+    --primary-blue: #2563EB;
+    --primary-hover: #1D4ED8;
+    --navy-dark: #0F172A;
+    --navy-header: #1E293B;
+    --bg-page: #F1F5F9;
+    --bg-card: #FFFFFF;
+    --border-color: #E2E8F0;
+    --text-main: #1E293B;
+    --text-muted: #64748B;
+    
+    /* Result Status Colors */
+    --pass-green: #16A34A;
+    --pass-bg: #DCFCE7;
+    --fail-red: #DC2626;
+    --fail-bg: #FEE2E2;
+    --gold-grade: #D4AF37;
+    --gold-bg: #FEF3C7;
+
+    --border-radius: 12px;
+    --box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
+}
+
+/* Global Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+    background-color: var(--bg-page);
+    color: var(--text-main);
+    line-height: 1.6;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ==========================================================================
+   HEADER STYLING
+   ========================================================================== */
+header.main-header {
+    background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy-header) 100%);
+    color: #FFFFFF;
+    padding: 24px 32px;
+    border-bottom: 4px solid var(--primary-blue);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+}
+
+.header-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.header-icon {
+    font-size: 2.5rem;
+    background: rgba(255, 255, 255, 0.1);
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid var(--primary-blue);
+}
+
+.header-titles h1 {
+    font-size: 1.75rem;
+    font-weight: 800;
+}
+
+.header-titles p {
+    font-size: 0.95rem;
+    color: #94A3B8;
+}
+
+/* ==========================================================================
+   MAIN CONTAINER & GRID LAYOUT
+   ========================================================================== */
+.main-container {
+    max-width: 1200px;
+    margin: 36px auto;
+    padding: 0 24px;
+    flex: 1;
+}
+
+.calculator-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Desktop 2 Columns */
+    gap: 32px;
+    align-items: start;
+}
+
+/* Card Styling */
+.card {
+    background-color: var(--bg-card);
+    border-radius: var(--border-radius);
+    padding: 32px;
+    border: 1px solid var(--border-color);
+    box-shadow: var(--box-shadow);
+}
+
+.card-header {
+    margin-bottom: 24px;
+    padding-bottom: 14px;
+    border-bottom: 2px solid #F1F5F9;
+}
+
+.card-header h2 {
+    font-size: 1.35rem;
+    color: var(--navy-dark);
+}
+
+.card-header p {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+/* ==========================================================================
+   TEST CASES PANEL & SHORTCUT BUTTONS
+   ========================================================================== */
+.test-cases-panel {
+    background-color: #F8FAFC;
+    border: 1px dashed var(--border-color);
+    padding: 16px;
+    border-radius: 8px;
+    margin-bottom: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.test-cases-label {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--navy-dark);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.test-btn-group {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.btn-test {
+    padding: 6px 12px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    border-radius: 6px;
+    border: 1px solid var(--border-color);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-test-pass {
+    background-color: #ECFDF5;
+    color: #047857;
+    border-color: #A7F3D0;
+}
+
+.btn-test-pass:hover {
+    background-color: #D1FAE5;
+}
+
+.btn-test-fail-mark {
+    background-color: #FEF2F2;
+    color: #B91C1C;
+    border-color: #FCA5A5;
+}
+
+.btn-test-fail-mark:hover {
+    background-color: #FEE2E2;
+}
+
+.btn-test-fail-avg {
+    background-color: #FFFBEB;
+    color: #B45309;
+    border-color: #FDE68A;
+}
+
+.btn-test-fail-avg:hover {
+    background-color: #FEF3C7;
+}
+
+/* Alert Banner */
+.alert-banner {
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.alert-danger {
+    background-color: var(--fail-bg);
+    color: var(--fail-red);
+    border: 1px solid #FCA5A5;
+}
+
+/* ==========================================================================
+   INPUT FORM STYLING
+   ========================================================================== */
+.grade-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.subject-inputs-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-group label {
+    font-weight: 600;
+    font-size: 0.92rem;
+    color: var(--navy-dark);
+}
+
+.required-asterisk {
+    color: var(--fail-red);
+    font-weight: 700;
+}
+
+.input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.form-control {
+    width: 100%;
+    padding: 12px 60px 12px 16px;
+    font-size: 1rem;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    outline: none;
+    transition: all 0.25s ease;
+}
+
+.form-control:focus {
+    border-color: var(--primary-blue);
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15);
+}
+
+.input-unit {
+    position: absolute;
+    right: 16px;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    font-weight: 600;
+    pointer-events: none;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 12px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border-color);
+}
+
+.btn {
+    padding: 12px 24px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.btn-primary {
+    background-color: var(--primary-blue);
+    color: #FFFFFF;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-hover);
+    transform: translateY(-2px);
+}
+
+.btn-reset {
+    background-color: #F1F5F9;
+    color: var(--text-muted);
+    border: 1px solid var(--border-color);
+}
+
+.btn-reset:hover {
+    background-color: #E2E8F0;
+    color: var(--navy-dark);
+}
+
+/* ==========================================================================
+   RESULTS DISPLAY STYLING & EMPHASIS
+   ========================================================================== */
+.results-placeholder {
+    text-align: center;
+    padding: 48px 24px;
+    color: var(--text-muted);
+}
+
+.placeholder-icon {
+    font-size: 3.5rem;
+    margin-bottom: 12px;
+}
+
+.results-placeholder h3 {
+    color: var(--navy-dark);
+    font-size: 1.2rem;
+    margin-bottom: 6px;
+}
+
+.status-summary-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.summary-box {
+    background-color: #F8FAFC;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.summary-label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Pass / Fail Badges */
+.badge-status {
+    font-size: 1.4rem;
+    font-weight: 900;
+    padding: 6px 24px;
+    border-radius: 20px;
+    letter-spacing: 1px;
+    display: inline-block;
+}
+
+.status-pass {
+    background-color: var(--pass-bg);
+    color: var(--pass-green);
+    border: 2px solid var(--pass-green);
+}
+
+.status-fail {
+    background-color: var(--fail-bg);
+    color: var(--fail-red);
+    border: 2px solid var(--fail-red);
+}
+
+.badge-grade {
+    background-color: var(--gold-bg);
+    color: #92400E;
+    border: 2px solid var(--gold-grade);
+    font-size: 1.6rem;
+    font-weight: 900;
+    padding: 4px 24px;
+    border-radius: 20px;
+}
+
+/* Total & Average Metrics Grid */
+.metrics-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.metric-card {
+    background-color: var(--navy-dark);
+    color: #FFFFFF;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.metric-label {
+    font-size: 0.85rem;
+    color: #94A3B8;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    display: block;
+    margin-bottom: 6px;
+}
+
+.metric-value {
+    font-size: 2rem;
+    font-weight: 800;
+    color: #FFFFFF;
+}
+
+.metric-value small {
+    font-size: 1rem;
+    color: var(--gold-grade);
+    font-weight: 600;
+}
+
+/* Status Explanation Box */
+.explanation-box {
+    padding: 16px;
+    border-radius: 8px;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.status-pass-bg {
+    background-color: var(--pass-bg);
+    color: #166534;
+    border: 1px solid #86EFAC;
+}
+
+.status-fail-bg {
+    background-color: var(--fail-bg);
+    color: #991B1B;
+    border: 1px solid #FCA5A5;
+}
+
+.explanation-icon {
+    font-size: 1.4rem;
+}
+
+/* Breakdown Table */
+.breakdown-table-wrapper h4 {
+    font-size: 0.95rem;
+    color: var(--navy-dark);
+    margin-bottom: 10px;
+}
+
+.breakdown-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+}
+
+.breakdown-table th, .breakdown-table td {
+    padding: 10px 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.breakdown-table th {
+    background-color: #F8FAFC;
+    color: var(--navy-dark);
+    font-weight: 700;
+}
+
+.text-success { color: var(--pass-green); font-weight: 700; }
+.text-danger { color: var(--fail-red); font-weight: 700; }
+
+/* ==========================================================================
+   FOOTER STYLING
+   ========================================================================== */
+footer.main-footer {
+    background-color: var(--navy-dark);
+    color: #94A3B8;
+    text-align: center;
+    padding: 24px;
+    font-size: 0.88rem;
+    border-top: 4px solid var(--primary-blue);
+    margin-top: auto;
+}
+
+/* ==========================================================================
+   RESPONSIVE DESIGN (TABLET & MOBILE)
+   ========================================================================== */
+@media screen and (max-width: 900px) {
+    .calculator-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media screen and (max-width: 600px) {
+    header.main-header {
+        padding: 16px;
+    }
+
+    .header-titles h1 {
+        font-size: 1.35rem;
+    }
+
+    .main-container {
+        padding: 0 12px;
+        margin: 20px auto;
+    }
+
+    .card {
+        padding: 16px;
+    }
+
+    .status-summary-row, .metrics-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-actions {
+        flex-direction: column;
+    }
+
+    .btn {
+        width: 100%;
+    }
+}

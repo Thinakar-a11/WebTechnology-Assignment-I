@@ -1,0 +1,1266 @@
+/* ==========================================================================
+   ASSIGNMENT: WEB TECHNOLOGY - QUESTION 3
+   SCENARIO: ONLINE FASHION STORE HOMEPAGE
+   BRAND: LUXE VOGUE — HAUTE COUTURE & MODERN STREETWEAR
+   AUTHOR: INDIVIDUAL COLLEGE SUBMISSION
+   FILE: style.css
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   DEMONSTRATION OF original QUESTION 3 REQUIREMENTS:
+   
+   1. REQUIREMENT 1: BACKGROUNDS AND BORDERS
+      - Linear & radial gradients: linear-gradient(135deg, ...), radial-gradient(...)
+      - Glassmorphism backdrop filters: backdrop-filter: blur(10px)
+      - Border styles, border-radius (8px, 16px, 24px, 50%), card borders, button borders.
+      
+   2. REQUIREMENT 2: TEXT EFFECTS
+      - text-shadow: 0 4px 12px rgba(0,0,0,0.5)
+      - text-transform: uppercase, letter-spacing: 2px
+      - gradient text: background-clip: text, -webkit-background-clip: text
+      - font-weight contrast (300 to 800), line-height, text hover color transitions.
+      
+   3. REQUIREMENT 3: CSS ANIMATIONS
+      - Keyframe animations: @keyframes heroEntrance, @keyframes floatBadge, @keyframes pulseGlow
+      - Automatic load animation on hero section (runs on page load)
+      - Hover scale, elevation, and transition effects (transform: translateY(-8px)).
+      
+   4. REQUIREMENT 4: MULTIPLE COLUMN LAYOUT
+      - CSS Grid: grid-template-columns: repeat(4, 1fr) for categories and products.
+      - Responsive CSS Media Queries (Desktop 4 cols -> Tablet 2 cols -> Mobile 1 col).
+      
+   5. REQUIREMENT 5: USER INTERFACE DESIGN PRINCIPLES
+      - Visual hierarchy, contrast, consistent spacing tokens, clear CTAs, generous whitespace.
+   -------------------------------------------------------------------------- */
+
+/* Root Design Variables & Theme Palette */
+:root {
+    --bg-dark: #0A0C10;
+    --bg-card: #14171F;
+    --bg-card-hover: #1C212D;
+    --text-primary: #FFFFFF;
+    --text-secondary: #94A3B8;
+    --text-muted: #64748B;
+    --gold-primary: #D4AF37;
+    --gold-hover: #F3E5AB;
+    --gold-gradient: linear-gradient(135deg, #BF953F 0%, #FCF6BA 25%, #B38728 50%, #FBF5B7 75%, #AA771C 100%);
+    --accent-crimson: #E63946;
+    --border-color: rgba(212, 175, 55, 0.2);
+    --border-card: 1px solid rgba(255, 255, 255, 0.08);
+    --shadow-glow: 0 10px 30px rgba(212, 175, 55, 0.15);
+    --shadow-card: 0 12px 30px -10px rgba(0, 0, 0, 0.6);
+    --border-radius-sm: 8px;
+    --border-radius-md: 16px;
+    --border-radius-lg: 24px;
+    --transition-smooth: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* Global Reset & Base Styling */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text-primary);
+    line-height: 1.6;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* ==========================================================================
+   REQUIREMENT 1: ANNOUNCEMENT BAR (Gradients & Borders)
+   ========================================================================== */
+.announcement-bar {
+    background: linear-gradient(90deg, #11141A 0%, #1A1F2B 50%, #11141A 100%);
+    border-bottom: 1px solid var(--border-color); /* REQUIREMENT 1: Border */
+    color: var(--text-primary);
+    text-align: center;
+    padding: 8px 16px;
+    font-size: 0.85rem;
+    letter-spacing: 0.5px;
+}
+
+.announcement-bar strong {
+    color: var(--gold-primary);
+}
+
+/* ==========================================================================
+   HEADER & NAVIGATION STYLING
+   ========================================================================== */
+header.site-header {
+    background-color: rgba(10, 12, 16, 0.9);
+    backdrop-filter: blur(12px); /* REQUIREMENT 1: Glassmorphism Backdrop */
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08); /* REQUIREMENT 1: Section Border */
+}
+
+.header-container {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.brand-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+}
+
+.logo-mark {
+    width: 40px;
+    height: 40px;
+    background: var(--gold-gradient); /* REQUIREMENT 1: Gradient Background */
+    color: var(--bg-dark);
+    font-weight: 900;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%; /* REQUIREMENT 1: Border Radius */
+    box-shadow: var(--shadow-glow);
+}
+
+.logo-text {
+    font-size: 1.4rem;
+    font-weight: 800;
+    letter-spacing: 2px; /* REQUIREMENT 2: Letter Spacing */
+    text-transform: uppercase; /* REQUIREMENT 2: Text Transform */
+    color: var(--text-primary);
+}
+
+.nav-menu {
+    list-style: none;
+    display: flex;
+    gap: 28px;
+}
+
+.nav-link {
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    transition: var(--transition-smooth);
+    padding: 6px 0;
+    position: relative;
+}
+
+.nav-link:hover, .nav-link.active {
+    color: var(--gold-primary); /* REQUIREMENT 2: Hover Text Effect */
+}
+
+.nav-link.active::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: var(--gold-primary);
+    border-radius: 2px;
+}
+
+/* Header Controls & Search Input */
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.search-box {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.search-box input {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color); /* REQUIREMENT 1: Border */
+    border-radius: 20px; /* REQUIREMENT 1: Border Radius */
+    padding: 8px 16px 8px 36px;
+    color: var(--text-primary);
+    font-size: 0.88rem;
+    width: 200px;
+    outline: none;
+    transition: var(--transition-smooth);
+}
+
+.search-box input:focus {
+    width: 240px;
+    border-color: var(--gold-primary);
+    box-shadow: 0 0 10px rgba(212, 175, 55, 0.2);
+}
+
+.search-btn {
+    position: absolute;
+    left: 10px;
+    background: none;
+    border: none;
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+
+.icon-btn {
+    background: var(--bg-card);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--text-primary);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+}
+
+.icon-btn:hover {
+    border-color: var(--gold-primary);
+    transform: translateY(-2px);
+}
+
+.cart-btn {
+    background: linear-gradient(135deg, #1E2330 0%, #12151D 100%);
+    border: 1px solid var(--border-color); /* REQUIREMENT 1: Border */
+    border-radius: 24px; /* REQUIREMENT 1: Border Radius */
+    padding: 8px 18px;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    font-weight: 700;
+    transition: var(--transition-smooth);
+}
+
+.cart-btn:hover {
+    border-color: var(--gold-primary);
+    box-shadow: var(--shadow-glow);
+    transform: translateY(-2px);
+}
+
+.cart-count {
+    background-color: var(--gold-primary);
+    color: var(--bg-dark);
+    font-size: 0.8rem;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 12px;
+}
+
+.mobile-menu-toggle {
+    display: none;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    font-size: 1.4rem;
+    padding: 6px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* ==========================================================================
+   REQUIREMENT 2 & 3: HERO SECTION (Text Effects & CSS Animations)
+   ========================================================================== */
+.hero-section {
+    position: relative;
+    padding: 60px 24px 80px;
+    max-width: 1320px;
+    margin: 0 auto;
+    /* REQUIREMENT 3: CSS KEYFRAME ANIMATION RUNS AUTOMATICALLY ON PAGE LOAD */
+    animation: heroEntrance 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* REQUIREMENT 3: KEYFRAME ANIMATION DEFINITION FOR HERO LOAD */
+@keyframes heroEntrance {
+    0% {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero-backdrop {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 600px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(212, 175, 55, 0.12) 0%, rgba(10, 12, 16, 0) 70%); /* REQUIREMENT 1: Radial Gradient */
+    pointer-events: none;
+    z-index: -1;
+}
+
+.hero-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* REQUIREMENT 4: Grid Layout */
+    gap: 48px;
+    align-items: center;
+}
+
+.hero-content-box {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.hero-subtitle-chip {
+    background: rgba(212, 175, 55, 0.1);
+    color: var(--gold-primary);
+    font-weight: 700;
+    font-size: 0.8rem;
+    letter-spacing: 2px; /* REQUIREMENT 2: Letter Spacing */
+    text-transform: uppercase; /* REQUIREMENT 2: Text Transform */
+    padding: 6px 14px;
+    border-radius: 20px;
+    width: fit-content;
+    border: 1px solid var(--border-color); /* REQUIREMENT 1: Border */
+}
+
+.hero-title {
+    font-size: 3.2rem;
+    font-weight: 800; /* REQUIREMENT 2: Font Weight */
+    line-height: 1.15; /* REQUIREMENT 2: Line Height */
+    letter-spacing: -1px;
+    color: var(--text-primary);
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.6); /* REQUIREMENT 2: Text Shadow */
+}
+
+/* REQUIREMENT 2: GRADIENT TEXT EFFECT */
+.gradient-text {
+    background: var(--gold-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    display: inline-block;
+}
+
+.hero-description {
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+    max-width: 520px;
+}
+
+.hero-cta-group {
+    display: flex;
+    gap: 16px;
+    margin-top: 8px;
+    flex-wrap: wrap;
+}
+
+/* Button Styling (Backgrounds & Borders) */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 28px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    border-radius: 30px; /* REQUIREMENT 1: Border Radius */
+    text-decoration: none;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    border: none;
+}
+
+.btn-gold {
+    background: var(--gold-gradient); /* REQUIREMENT 1: Gradient Background */
+    color: var(--bg-dark);
+    box-shadow: var(--shadow-glow);
+}
+
+.btn-gold:hover {
+    transform: translateY(-3px); /* REQUIREMENT 3: Hover Transition */
+    box-shadow: 0 15px 35px rgba(212, 175, 55, 0.3);
+}
+
+.btn-outline {
+    background-color: transparent;
+    border: 2px solid var(--border-color); /* REQUIREMENT 1: Border */
+    color: var(--text-primary);
+}
+
+.btn-outline:hover {
+    border-color: var(--gold-primary);
+    color: var(--gold-primary); /* REQUIREMENT 2: Text Hover Effect */
+    background-color: rgba(212, 175, 55, 0.05);
+    transform: translateY(-3px);
+}
+
+.hero-stats {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1); /* REQUIREMENT 1: Border */
+}
+
+.stat-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.stat-num {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--gold-primary);
+}
+
+.stat-lbl {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.stat-divider {
+    width: 1px;
+    height: 36px;
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.hero-visual-card {
+    position: relative;
+    border-radius: var(--border-radius-lg);
+    padding: 12px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.01) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.1); /* REQUIREMENT 1: Border */
+    box-shadow: var(--shadow-card);
+}
+
+.hero-image-wrapper {
+    overflow: hidden;
+    border-radius: var(--border-radius-md);
+}
+
+.hero-img {
+    width: 100%;
+    height: 480px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.6s ease;
+}
+
+.hero-visual-card:hover .hero-img {
+    transform: scale(1.04); /* REQUIREMENT 3: Image Scale Animation on Hover */
+}
+
+/* REQUIREMENT 3: FLOATING KEYFRAME ANIMATION */
+.floating-badge {
+    position: absolute;
+    bottom: -20px;
+    left: -20px;
+    background: var(--bg-card);
+    border: 2px solid var(--gold-primary); /* REQUIREMENT 1: Border */
+    border-radius: 16px;
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: var(--shadow-card);
+    /* REQUIREMENT 3: CONTINUOUS KEYFRAME FLOAT ANIMATION */
+    animation: floatBadge 4s ease-in-out infinite alternate;
+}
+
+@keyframes floatBadge {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-12px); }
+}
+
+.badge-icon {
+    font-size: 1.8rem;
+}
+
+.badge-heading {
+    display: block;
+    font-size: 0.95rem;
+    color: var(--text-primary);
+}
+
+.badge-sub {
+    font-size: 0.8rem;
+    color: var(--gold-primary);
+    font-weight: 700;
+}
+
+/* ==========================================================================
+   REQUIREMENT 4: CATEGORIES SECTION (Multiple Column Layout Grid)
+   ========================================================================== */
+.categories-section {
+    max-width: 1320px;
+    margin: 80px auto;
+    padding: 0 24px;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 48px;
+}
+
+.section-tag {
+    color: var(--gold-primary);
+    font-weight: 700;
+    font-size: 0.8rem;
+    letter-spacing: 2px; /* REQUIREMENT 2: Letter Spacing */
+    text-transform: uppercase;
+}
+
+.section-title {
+    font-size: 2.4rem;
+    font-weight: 800;
+    margin-top: 6px;
+    margin-bottom: 12px;
+}
+
+.section-desc {
+    color: var(--text-secondary);
+    font-size: 1rem;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* REQUIREMENT 4: MULTIPLE COLUMN GRID LAYOUT (4 COLUMNS ON DESKTOP) */
+.categories-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* 4-Column Desktop Grid */
+    gap: 24px;
+}
+
+.category-card {
+    position: relative;
+    height: 380px;
+    border-radius: var(--border-radius-md);
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.1); /* REQUIREMENT 1: Border */
+    box-shadow: var(--shadow-card);
+    transition: var(--transition-smooth);
+}
+
+/* REQUIREMENT 3: CARD HOVER ELEVATION ANIMATION */
+.category-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--gold-primary);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.8);
+}
+
+.cat-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.category-card:hover .cat-img {
+    transform: scale(1.08); /* REQUIREMENT 3: Image Zoom Animation */
+}
+
+.cat-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(10, 12, 16, 0.1) 0%, rgba(10, 12, 16, 0.9) 100%); /* REQUIREMENT 1: Gradient Overlay */
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 6px;
+}
+
+.cat-count {
+    font-size: 0.75rem;
+    color: var(--gold-primary);
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.cat-title {
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: var(--text-primary);
+}
+
+.cat-desc {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+}
+
+.cat-link {
+    color: var(--gold-primary);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.9rem;
+    transition: var(--transition-smooth);
+}
+
+.cat-link:hover {
+    color: var(--text-primary);
+    letter-spacing: 1px; /* REQUIREMENT 2: Text Hover Effect */
+}
+
+/* ==========================================================================
+   REQUIREMENT 4: FEATURED PRODUCTS SECTION (4-Column Layout & Cards)
+   ========================================================================== */
+.products-section {
+    max-width: 1320px;
+    margin: 80px auto;
+    padding: 0 24px;
+}
+
+.filter-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 36px;
+    flex-wrap: wrap;
+}
+
+.tab-btn {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color); /* REQUIREMENT 1: Border */
+    color: var(--text-secondary);
+    padding: 10px 20px;
+    border-radius: 20px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+}
+
+.tab-btn:hover, .tab-btn.active {
+    background: var(--gold-gradient);
+    color: var(--bg-dark);
+    border-color: transparent;
+    font-weight: 700;
+}
+
+/* REQUIREMENT 4: MULTIPLE COLUMN GRID LAYOUT (4 COLUMNS ON DESKTOP) */
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* 4 Columns */
+    gap: 24px;
+}
+
+.product-card {
+    background-color: var(--bg-card);
+    border-radius: var(--border-radius-md);
+    border: 1px solid rgba(255, 255, 255, 0.08); /* REQUIREMENT 1: Border */
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: var(--transition-smooth);
+    position: relative;
+}
+
+.product-card:hover {
+    transform: translateY(-6px); /* REQUIREMENT 3: Hover Transition */
+    border-color: var(--gold-primary);
+    box-shadow: var(--shadow-card);
+}
+
+.product-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 10;
+    font-size: 0.7rem;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 12px;
+    text-transform: uppercase;
+}
+
+.badge-sale {
+    background-color: var(--accent-crimson);
+    color: #FFFFFF;
+}
+
+.badge-new {
+    background-color: var(--gold-primary);
+    color: var(--bg-dark);
+}
+
+.product-img-box {
+    position: relative;
+    height: 260px;
+    overflow: hidden;
+    background-color: #0E1015;
+}
+
+.prod-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.product-card:hover .prod-img {
+    transform: scale(1.06); /* REQUIREMENT 3: Hover Scale */
+}
+
+.quick-wishlist {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: rgba(10, 12, 16, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+}
+
+.quick-wishlist:hover {
+    background: #FFFFFF;
+    transform: scale(1.1);
+}
+
+.product-info {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.product-category {
+    font-size: 0.75rem;
+    color: var(--gold-primary);
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.product-name {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.product-rating {
+    color: #F59E0B;
+    font-size: 0.85rem;
+}
+
+.product-rating span {
+    color: var(--text-muted);
+    font-size: 0.75rem;
+}
+
+.product-price-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 4px;
+}
+
+.price-current {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--text-primary);
+}
+
+.price-old {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    text-decoration: line-through;
+}
+
+.btn-add-cart {
+    width: 100%;
+    margin-top: 8px;
+    padding: 10px 16px;
+    background-color: transparent;
+    border: 1px solid var(--border-color); /* REQUIREMENT 1: Border */
+    color: var(--gold-primary);
+    font-weight: 700;
+    font-size: 0.88rem;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+}
+
+.btn-add-cart:hover {
+    background: var(--gold-gradient);
+    color: var(--bg-dark);
+    border-color: transparent;
+    transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   REQUIREMENT 1 & 2: PROMOTIONAL FLASH SALE BANNER
+   ========================================================================== */
+.promo-banner {
+    max-width: 1320px;
+    margin: 80px auto;
+    padding: 0 24px;
+}
+
+.promo-card {
+    background: linear-gradient(135deg, #181C26 0%, #0E1017 100%); /* REQUIREMENT 1: Gradient */
+    border: 2px solid var(--gold-primary); /* REQUIREMENT 1: Border */
+    border-radius: var(--border-radius-lg);
+    padding: 60px 32px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    box-shadow: var(--shadow-glow);
+}
+
+.promo-content {
+    max-width: 700px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+}
+
+.promo-tag {
+    background-color: var(--accent-crimson);
+    color: #FFFFFF;
+    font-weight: 800;
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    padding: 4px 14px;
+    border-radius: 12px;
+}
+
+.promo-title {
+    font-size: 2.8rem;
+    font-weight: 800;
+}
+
+.gradient-text-gold {
+    background: var(--gold-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.promo-desc {
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+}
+
+.promo-code {
+    color: var(--gold-primary);
+    background-color: rgba(212, 175, 55, 0.1);
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-family: monospace;
+    font-size: 1rem;
+}
+
+/* Countdown Row */
+.countdown-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 12px 0;
+}
+
+.time-box {
+    background-color: var(--bg-dark);
+    border: 1px solid var(--border-color);
+    padding: 10px 16px;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    min-width: 70px;
+}
+
+.time-val {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--gold-primary);
+}
+
+.time-lbl {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+}
+
+.time-colon {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--gold-primary);
+}
+
+/* ==========================================================================
+   REQUIREMENT 5: USER INTERFACE DESIGN PRINCIPLES (Brand Value Cards)
+   ========================================================================== */
+.brand-values {
+    max-width: 1320px;
+    margin: 80px auto;
+    padding: 0 24px;
+}
+
+/* 4-Column Layout for Value Pillars */
+.values-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* REQUIREMENT 4: Grid Layout */
+    gap: 24px;
+}
+
+.value-card {
+    background-color: var(--bg-card);
+    border: 1px solid rgba(255, 255, 255, 0.08); /* REQUIREMENT 1: Border */
+    border-radius: var(--border-radius-md);
+    padding: 32px 24px;
+    text-align: center;
+    transition: var(--transition-smooth);
+}
+
+.value-card:hover {
+    border-color: var(--gold-primary);
+    transform: translateY(-4px); /* REQUIREMENT 3: Hover Transition */
+}
+
+.value-icon {
+    font-size: 2.2rem;
+    display: block;
+    margin-bottom: 16px;
+}
+
+.value-card h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+}
+
+.value-card p {
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    line-height: 1.5;
+}
+
+/* Newsletter Section */
+.newsletter-section {
+    max-width: 1320px;
+    margin: 80px auto;
+    padding: 0 24px;
+}
+
+.newsletter-card {
+    background: linear-gradient(135deg, #151821 0%, #0D0F14 100%);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-lg);
+    padding: 48px 32px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+}
+
+.newsletter-card h2 {
+    font-size: 2rem;
+    font-weight: 800;
+}
+
+.newsletter-card p {
+    color: var(--text-secondary);
+    max-width: 550px;
+}
+
+.newsletter-form {
+    display: flex;
+    gap: 12px;
+    width: 100%;
+    max-width: 500px;
+    margin-top: 8px;
+}
+
+.newsletter-input {
+    flex: 1;
+    background-color: var(--bg-dark);
+    border: 1px solid var(--border-color);
+    border-radius: 30px;
+    padding: 12px 20px;
+    color: var(--text-primary);
+    font-size: 0.95rem;
+    outline: none;
+}
+
+.newsletter-input:focus {
+    border-color: var(--gold-primary);
+}
+
+/* Toast Notification Styling */
+.toast-box {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background-color: var(--bg-card);
+    border: 2px solid var(--gold-primary);
+    color: var(--text-primary);
+    padding: 14px 24px;
+    border-radius: 30px;
+    box-shadow: var(--shadow-card);
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 0.92rem;
+    animation: toastPop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes toastPop {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ==========================================================================
+   FOOTER STYLING
+   ========================================================================== */
+footer.site-footer {
+    background-color: #07080B;
+    border-top: 1px solid var(--border-color); /* REQUIREMENT 1: Border */
+    padding-top: 60px;
+    margin-top: 80px;
+}
+
+.footer-container {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 0 24px 40px;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1.5fr; /* REQUIREMENT 4: Grid Layout */
+    gap: 40px;
+}
+
+.footer-bio {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    margin: 16px 0;
+    max-width: 320px;
+}
+
+.social-links {
+    display: flex;
+    gap: 12px;
+}
+
+.social-icon {
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: var(--transition-smooth);
+}
+
+.social-icon:hover {
+    color: var(--gold-primary);
+}
+
+.footer-col h4 {
+    color: var(--text-primary);
+    font-size: 1.05rem;
+    margin-bottom: 16px;
+}
+
+.footer-links {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.footer-links a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: var(--transition-smooth);
+}
+
+.footer-links a:hover {
+    color: var(--gold-primary);
+    padding-left: 4px; /* REQUIREMENT 2: Hover Effect */
+}
+
+.footer-col p {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    margin-bottom: 8px;
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 20px 24px;
+}
+
+.footer-bottom-container {
+    max-width: 1320px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.payment-badges {
+    display: flex;
+    gap: 8px;
+}
+
+.pay-chip {
+    background-color: var(--bg-card);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--text-secondary);
+    font-size: 0.7rem;
+    font-weight: 800;
+    padding: 4px 8px;
+    border-radius: 4px;
+}
+
+/* ==========================================================================
+   REQUIREMENT 4: RESPONSIVE MEDIA QUERIES (DESKTOP -> TABLET -> MOBILE)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   TABLET BREAKPOINT (768px to 1024px)
+   -------------------------------------------------------------------------- */
+@media screen and (max-width: 1024px) {
+    .hero-container {
+        grid-template-columns: 1fr;
+        gap: 36px;
+    }
+
+    .hero-title {
+        font-size: 2.6rem;
+    }
+
+    /* REQUIREMENT 4: ADAPTIVE 2-COLUMN GRID ON TABLET */
+    .categories-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .products-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .values-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .footer-container {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   MOBILE BREAKPOINT (< 600px)
+   -------------------------------------------------------------------------- */
+@media screen and (max-width: 600px) {
+    .header-container {
+        padding: 12px 16px;
+    }
+
+    .nav-menu {
+        display: none; /* Collapsible on Mobile */
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background-color: var(--bg-dark);
+        border-bottom: 1px solid var(--border-color);
+        flex-direction: column;
+        padding: 16px;
+        gap: 12px;
+    }
+
+    .nav-menu.mobile-open {
+        display: flex;
+    }
+
+    .mobile-menu-toggle {
+        display: block;
+    }
+
+    .search-box input {
+        display: none;
+    }
+
+    .hero-section {
+        padding: 30px 16px 40px;
+    }
+
+    .hero-title {
+        font-size: 2rem;
+    }
+
+    .hero-img {
+        height: 320px;
+    }
+
+    .floating-badge {
+        bottom: -10px;
+        left: 0;
+        padding: 10px 14px;
+    }
+
+    /* REQUIREMENT 4: SINGLE COLUMN STACKED GRID ON MOBILE */
+    .categories-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .products-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .values-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .promo-title {
+        font-size: 1.8rem;
+    }
+
+    .newsletter-form {
+        flex-direction: column;
+    }
+
+    .btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .footer-container {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+
+    .footer-bottom-container {
+        flex-direction: column;
+        gap: 12px;
+        text-align: center;
+    }
+}

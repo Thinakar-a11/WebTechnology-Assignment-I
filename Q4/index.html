@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Automated Student Grade Calculator System. Calculate total, average, letter grade, and pass/fail status for five subjects.">
+    <title>Automated Student Grade Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ================================================================= -->
+    <!-- HEADER SECTION                                                    -->
+    <!-- ================================================================= -->
+    <header class="main-header">
+        <div class="header-container">
+            <div class="header-icon">🎓</div>
+            <div class="header-titles">
+                <h1>Automated Student Grade Calculator</h1>
+                <p>School Academic Grading & Performance Analysis System</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- ================================================================= -->
+    <!-- MAIN CONTENT CONTAINER                                            -->
+    <!-- ================================================================= -->
+    <main class="main-container">
+        <div class="calculator-grid">
+
+            <!-- LEFT COLUMN: INPUT FORM & TEST CASE SHORTCUTS -->
+            <section class="card form-card">
+                <div class="card-header">
+                    <h2>Enter Subject Marks</h2>
+                    <p>Enter marks for exactly five subjects (Range: 0 to 100 marks per subject).</p>
+                </div>
+
+                <!-- Quick Test Case Loaders -->
+                <div class="test-cases-panel">
+                    <span class="test-cases-label">Quick Test Cases:</span>
+                    <div class="test-btn-group">
+                        <button type="button" class="btn-test btn-test-pass" onclick="loadSampleTestCase(1)">Pass Sample (Case 1)</button>
+                        <button type="button" class="btn-test btn-test-fail-mark" onclick="loadSampleTestCase(2)">Low Mark Fail (Case 2)</button>
+                        <button type="button" class="btn-test btn-test-fail-avg" onclick="loadSampleTestCase(3)">Low Avg Fail (Case 3)</button>
+                    </div>
+                </div>
+
+                <!-- Validation Error Alert Banner -->
+                <div id="error-alert" class="alert-banner alert-danger" style="display: none;">
+                    <span class="alert-icon">⚠️</span>
+                    <span id="error-message">Please enter valid marks between 0 and 100 for all five subjects.</span>
+                </div>
+
+                <form id="grade-form" class="grade-form" novalidate>
+                    <div class="subject-inputs-grid">
+
+                        <!-- Subject 1 -->
+                        <div class="form-group">
+                            <label for="sub1">Subject 1 (e.g. Mathematics) <span class="required-asterisk">*</span></label>
+                            <div class="input-wrapper">
+                                <input type="number" id="sub1" name="sub1" min="0" max="100" required placeholder="0 - 100" class="form-control">
+                                <span class="input-unit">/ 100</span>
+                            </div>
+                        </div>
+
+                        <!-- Subject 2 -->
+                        <div class="form-group">
+                            <label for="sub2">Subject 2 (e.g. Physics) <span class="required-asterisk">*</span></label>
+                            <div class="input-wrapper">
+                                <input type="number" id="sub2" name="sub2" min="0" max="100" required placeholder="0 - 100" class="form-control">
+                                <span class="input-unit">/ 100</span>
+                            </div>
+                        </div>
+
+                        <!-- Subject 3 -->
+                        <div class="form-group">
+                            <label for="sub3">Subject 3 (e.g. Chemistry) <span class="required-asterisk">*</span></label>
+                            <div class="input-wrapper">
+                                <input type="number" id="sub3" name="sub3" min="0" max="100" required placeholder="0 - 100" class="form-control">
+                                <span class="input-unit">/ 100</span>
+                            </div>
+                        </div>
+
+                        <!-- Subject 4 -->
+                        <div class="form-group">
+                            <label for="sub4">Subject 4 (e.g. Computer Science) <span class="required-asterisk">*</span></label>
+                            <div class="input-wrapper">
+                                <input type="number" id="sub4" name="sub4" min="0" max="100" required placeholder="0 - 100" class="form-control">
+                                <span class="input-unit">/ 100</span>
+                            </div>
+                        </div>
+
+                        <!-- Subject 5 -->
+                        <div class="form-group">
+                            <label for="sub5">Subject 5 (e.g. English) <span class="required-asterisk">*</span></label>
+                            <div class="input-wrapper">
+                                <input type="number" id="sub5" name="sub5" min="0" max="100" required placeholder="0 - 100" class="form-control">
+                                <span class="input-unit">/ 100</span>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Action Controls -->
+                    <div class="form-actions">
+                        <button type="reset" id="reset-btn" class="btn btn-reset">Clear / Reset Form</button>
+                        <button type="submit" id="calc-btn" class="btn btn-primary">Calculate Result 📊</button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- RIGHT COLUMN: RESULTS DISPLAY PANEL -->
+            <section class="card results-card" id="results-card">
+                <div class="card-header">
+                    <h2>Academic Performance Results</h2>
+                    <p>Automated summary of student marks, aggregate score, grade classification, and pass status.</p>
+                </div>
+
+                <!-- Initial Empty State Placeholder -->
+                <div id="results-placeholder" class="results-placeholder">
+                    <div class="placeholder-icon">📋</div>
+                    <h3>No Calculation Results Yet</h3>
+                    <p>Enter five subject marks on the left and click <strong>"Calculate Result"</strong> or select a sample test case above.</p>
+                </div>
+
+                <!-- Calculated Output Display Panel -->
+                <div id="results-display" class="results-display-content" style="display: none;">
+                    
+                    <!-- Top Status Badges Row -->
+                    <div class="status-summary-row">
+                        <div class="summary-box">
+                            <span class="summary-label">Pass / Fail Status</span>
+                            <span id="res-status" class="badge-status status-pass">PASS</span>
+                        </div>
+                        <div class="summary-box">
+                            <span class="summary-label">Letter Grade</span>
+                            <span id="res-grade" class="badge-grade">A+</span>
+                        </div>
+                    </div>
+
+                    <!-- Metrics Grid (Total & Average) -->
+                    <div class="metrics-grid">
+                        <div class="metric-card">
+                            <span class="metric-label">Total Score</span>
+                            <div class="metric-value"><span id="res-total">438</span> <small>/ 500</small></div>
+                        </div>
+
+                        <div class="metric-card">
+                            <span class="metric-label">Average Percentage</span>
+                            <div class="metric-value"><span id="res-average">87.60</span><small>%</small></div>
+                        </div>
+                    </div>
+
+                    <!-- Status Diagnostic Remark Box -->
+                    <div id="status-explanation-box" class="explanation-box status-pass-bg">
+                        <span class="explanation-icon" id="explanation-icon">✅</span>
+                        <p id="res-explanation">Congratulations! The student has satisfied all passing criteria (Subject marks &ge; 40 and Average &ge; 50%).</p>
+                    </div>
+
+                    <!-- Subject Mark Breakdown Table -->
+                    <div class="breakdown-table-wrapper">
+                        <h4>Subject Breakdown Table</h4>
+                        <table class="breakdown-table">
+                            <thead>
+                                <tr>
+                                    <th>Subject</th>
+                                    <th>Marks Obtained</th>
+                                    <th>Min Required</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="breakdown-tbody">
+                                <!-- Populated dynamically by script.js -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- ================================================================= -->
+    <!-- FOOTER SECTION                                                    -->
+    <!-- ================================================================= -->
+    <footer class="main-footer">
+        <div class="footer-container">
+            <p>&copy; 2026 School Academic Administration System. Web Technology Assignment — Question 4.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

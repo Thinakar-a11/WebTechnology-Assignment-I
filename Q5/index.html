@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Automated Supermarket Billing System. Calculate product amounts, subtotal, discounts, tax, and final bill amount.">
+    <title>Supermarket Billing System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ================================================================= -->
+    <!-- HEADER SECTION                                                    -->
+    <!-- ================================================================= -->
+    <header class="main-header">
+        <div class="header-container">
+            <div class="header-icon">🛒</div>
+            <div class="header-titles">
+                <h1>Supermarket Billing System</h1>
+                <p>Automated Checkout & Point-of-Sale Billing Solution</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- ================================================================= -->
+    <!-- MAIN CONTENT CONTAINER                                            -->
+    <!-- ================================================================= -->
+    <main class="main-container">
+
+        <!-- Quick Test Case Loaders -->
+        <div class="test-cases-panel">
+            <span class="test-cases-label">Quick Test Cases:</span>
+            <div class="test-btn-group">
+                <button type="button" class="btn-test btn-test-case1" onclick="loadSampleTestCase(1)">Test Case 1 (0% Disc)</button>
+                <button type="button" class="btn-test btn-test-case2" onclick="loadSampleTestCase(2)">Test Case 2 (5% Disc)</button>
+                <button type="button" class="btn-test btn-test-case3" onclick="loadSampleTestCase(3)">Test Case 3 (10% Disc)</button>
+            </div>
+        </div>
+
+        <!-- Validation Error Banner -->
+        <div id="error-alert" class="alert-banner alert-danger" style="display: none;">
+            <span class="alert-icon">⚠️</span>
+            <span id="error-message">Please enter a valid product name, quantity (> 0), and price per unit (≥ 0).</span>
+        </div>
+
+        <div class="billing-grid">
+
+            <!-- LEFT COLUMN: PRODUCT ENTRY FORM & PRODUCT LIST TABLE -->
+            <section class="card form-card">
+                <div class="card-header">
+                    <h2>1. Add Product Details</h2>
+                    <p>Enter items to add to the customer's shopping bill.</p>
+                </div>
+
+                <!-- Product Add Form -->
+                <form id="product-form" class="product-form" novalidate>
+                    <div class="form-row">
+                        <!-- Product Name -->
+                        <div class="form-group flex-2">
+                            <label for="prod-name">Product Name <span class="required-asterisk">*</span></label>
+                            <input type="text" id="prod-name" name="prod-name" placeholder="e.g. Rice, Milk, Pack" class="form-control" required>
+                        </div>
+
+                        <!-- Quantity -->
+                        <div class="form-group flex-1">
+                            <label for="prod-qty">Quantity <span class="required-asterisk">*</span></label>
+                            <input type="number" id="prod-qty" name="prod-qty" min="1" step="1" placeholder="Qty" class="form-control" required>
+                        </div>
+
+                        <!-- Price per Unit -->
+                        <div class="form-group flex-1">
+                            <label for="prod-price">Unit Price (₹) <span class="required-asterisk">*</span></label>
+                            <input type="number" id="prod-price" name="prod-price" min="0" step="0.01" placeholder="₹ Price" class="form-control" required>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" id="add-prod-btn" class="btn btn-secondary">➕ Add Product to Bill</button>
+                    </div>
+                </form>
+
+                <!-- Product Items Table -->
+                <div class="product-table-wrapper">
+                    <h3>2. Added Products Item List</h3>
+                    <table class="bill-table" id="product-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Product Name</th>
+                                <th>Quantity</th>
+                                <th>Unit Price (₹)</th>
+                                <th>Amount (₹)</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="product-tbody">
+                            <tr id="empty-row">
+                                <td colspan="6" class="text-center text-muted">No products added yet. Use the form above or click a test case button.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Action Controls -->
+                <div class="main-actions">
+                    <button type="button" id="reset-bill-btn" class="btn btn-reset">Clear / Reset Bill</button>
+                    <button type="button" id="calc-bill-btn" class="btn btn-primary">Calculate Bill 📊</button>
+                </div>
+            </section>
+
+            <!-- RIGHT COLUMN: BILL CALCULATION & SUMMARY PANEL -->
+            <section class="card summary-card">
+                <div class="card-header">
+                    <h2>3. Final Supermarket Bill Summary</h2>
+                    <p>Subtotal, discount slab calculation, 5% GST tax, and total payable amount.</p>
+                </div>
+
+                <!-- Initial Empty Summary Placeholder -->
+                <div id="summary-placeholder" class="summary-placeholder">
+                    <div class="placeholder-icon">🧾</div>
+                    <h3>Bill Summary Pending</h3>
+                    <p>Add products on the left and click <strong>"Calculate Bill"</strong> to generate the summary.</p>
+                </div>
+
+                <!-- Calculated Bill Display Panel -->
+                <div id="summary-display" class="summary-display" style="display: none;">
+
+                    <!-- Final Payable Amount Highlight Box -->
+                    <div class="final-amount-box">
+                        <span class="final-amount-label">Final Payable Amount</span>
+                        <div class="final-amount-value" id="res-final-amount">₹0.00</div>
+                    </div>
+
+                    <!-- Detailed Breakdown List -->
+                    <div class="bill-breakdown-list">
+                        
+                        <div class="breakdown-row">
+                            <span class="breakdown-label">Subtotal</span>
+                            <span class="breakdown-value" id="res-subtotal">₹0.00</span>
+                        </div>
+
+                        <div class="breakdown-row">
+                            <span class="breakdown-label">Discount Applied (<span id="res-discount-rate">0%</span>)</span>
+                            <span class="breakdown-value text-discount" id="res-discount-amount">- ₹0.00</span>
+                        </div>
+
+                        <div class="breakdown-row row-highlight">
+                            <span class="breakdown-label">Amount After Discount</span>
+                            <span class="breakdown-value" id="res-amount-after-discount">₹0.00</span>
+                        </div>
+
+                        <div class="breakdown-row">
+                            <span class="breakdown-label">Tax (5% GST)</span>
+                            <span class="breakdown-value text-tax" id="res-tax-amount">+ ₹0.00</span>
+                        </div>
+
+                    </div>
+
+                    <!-- Discount Rule Explanation Banner -->
+                    <div class="discount-info-box" id="discount-info-box">
+                        <span class="info-icon">ℹ️</span>
+                        <p id="res-discount-explanation">Subtotal is less than ₹3,000. No discount applied.</p>
+                    </div>
+
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- ================================================================= -->
+    <!-- FOOTER SECTION                                                    -->
+    <!-- ================================================================= -->
+    <footer class="main-footer">
+        <div class="footer-container">
+            <p>&copy; 2026 Supermarket Billing Administration System. Web Technology Assignment — Question 5.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
